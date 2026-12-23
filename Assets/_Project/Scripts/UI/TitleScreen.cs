@@ -5,13 +5,6 @@ public sealed class TitleScreen : MonoBehaviour
 {
     private void Start()
     {
-        Camera cam = Camera.main;
-        if (cam != null)
-        {
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.04f, 0.09f, 0.08f);
-        }
-
         var canvasObject = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler));
         canvasObject.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
 
@@ -20,11 +13,11 @@ public sealed class TitleScreen : MonoBehaviour
         scaler.referenceResolution = new Vector2(1920, 1080);
         scaler.matchWidthOrHeight = 0.5f;
 
-        AddText(canvasObject.transform, GameInfo.Name, 160, new Vector2(0, 40));
-        AddText(canvasObject.transform, "Version " + GameInfo.Version, 40, new Vector2(0, -120));
+        AddText(canvasObject.transform, GameInfo.Name, 90, -30);
+        AddText(canvasObject.transform, "Version " + GameInfo.Version, 32, -135);
     }
 
-    private static void AddText(Transform parent, string value, int size, Vector2 position)
+    private static void AddText(Transform parent, string value, int size, float top)
     {
         var textObject = new GameObject(value, typeof(Text));
         textObject.transform.SetParent(parent, false);
@@ -37,7 +30,8 @@ public sealed class TitleScreen : MonoBehaviour
         text.color = Color.white;
 
         RectTransform rect = text.rectTransform;
-        rect.sizeDelta = new Vector2(1600, 220);
-        rect.anchoredPosition = position;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 1f);
+        rect.sizeDelta = new Vector2(1600, size + 30);
+        rect.anchoredPosition = new Vector2(0, top);
     }
 }
